@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://5v8gjrqevt4l"]
+
+[ext_resource type="Script" uid="uid://cly40bghij6ty" path="res://Scripts/ataque_boss.gd" id="1_5q47g"]
+[ext_resource type="Texture2D" uid="uid://ehdym31g667q" path="res://Assets/Elementos/plataforma boss.png" id="1_8w4k7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_00eoc"]
+size = Vector2(78, 5)
+
+[node name="ataque_boss" type="Area2D" unique_id=1919657030]
+script = ExtResource("1_5q47g")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=392664997]
+texture = ExtResource("1_8w4k7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=322114457]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_00eoc")
