@@ -1,9 +1,173 @@
 [gd_scene format=3 uid="uid://b7ledfl0rgjx3"]
 
+[ext_resource type="Texture2D" uid="uid://dx7vluwr0d44v" path="res://Assets/UI/bossfight.png" id="1_aph7p"]
+[ext_resource type="Texture2D" uid="uid://bdqbsv7n61sp4" path="res://icon.svg" id="2_0n8ou"]
 [ext_resource type="Script" uid="uid://cawi6v1jt6dox" path="res://Scripts/playerbossfight.gd" id="2_rs6dx"]
-[ext_resource type="Texture2D" uid="uid://cdai8u0yw17jt" path="res://Assets/Tiles/graySalt.png" id="3_nqpot"]
+[ext_resource type="Script" uid="uid://ch7gakkthpeki" path="res://Scripts/musicaboss.gd" id="3_0n8ou"]
+[ext_resource type="Script" uid="uid://p3b2mt3vwni0" path="res://Scripts/boss.gd" id="3_oyb4h"]
+[ext_resource type="Texture2D" uid="uid://b27g5gaobfqkd" path="res://Assets/Chars/Boss/gray frogger_spit.png" id="5_7kpaw"]
+[ext_resource type="Texture2D" uid="uid://wxv2dobg7otc" path="res://Assets/Chars/Boss/gray frogger_hurt.png" id="6_7kxwo"]
+[ext_resource type="Texture2D" uid="uid://p0etcboynxio" path="res://Assets/Chars/Boss/gray frogger_idle.png" id="7_m4t1q"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_parux"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sgrvh"]
+atlas = ExtResource("5_7kpaw")
+region = Rect2(0, 0, 384, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k8c38"]
+atlas = ExtResource("5_7kpaw")
+region = Rect2(384, 0, 384, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fu5sf"]
+atlas = ExtResource("5_7kpaw")
+region = Rect2(768, 0, 384, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_40p1c"]
+atlas = ExtResource("5_7kpaw")
+region = Rect2(1152, 0, 384, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dsfqx"]
+atlas = ExtResource("5_7kpaw")
+region = Rect2(1536, 0, 384, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ihux4"]
+atlas = ExtResource("5_7kpaw")
+region = Rect2(1920, 0, 384, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hq0wh"]
+atlas = ExtResource("5_7kpaw")
+region = Rect2(2304, 0, 384, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xnqb5"]
+atlas = ExtResource("5_7kpaw")
+region = Rect2(2688, 0, 384, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a80m7"]
+atlas = ExtResource("5_7kpaw")
+region = Rect2(3072, 0, 384, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xtxqj"]
+atlas = ExtResource("5_7kpaw")
+region = Rect2(3456, 0, 384, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o8hsd"]
+atlas = ExtResource("5_7kpaw")
+region = Rect2(3840, 0, 384, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o5pwt"]
+atlas = ExtResource("6_7kxwo")
+region = Rect2(0, 0, 384, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bfih5"]
+atlas = ExtResource("6_7kxwo")
+region = Rect2(384, 0, 384, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_85etw"]
+atlas = ExtResource("6_7kxwo")
+region = Rect2(768, 0, 384, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7njte"]
+atlas = ExtResource("6_7kxwo")
+region = Rect2(1152, 0, 384, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h8kd5"]
+atlas = ExtResource("7_m4t1q")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_akdll"]
+atlas = ExtResource("7_m4t1q")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h8j3e"]
+atlas = ExtResource("7_m4t1q")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o4l4s"]
+atlas = ExtResource("7_m4t1q")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6n2md"]
+atlas = ExtResource("7_m4t1q")
+region = Rect2(512, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_00eoc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sgrvh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k8c38")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fu5sf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_40p1c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dsfqx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ihux4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hq0wh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xnqb5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a80m7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xtxqj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o8hsd")
+}],
+"loop": 0,
+"name": &"ataque",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o5pwt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bfih5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_85etw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7njte")
+}],
+"loop": 0,
+"name": &"hurt",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h8kd5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_akdll")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h8j3e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o4l4s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6n2md")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
 
 [node name="bossfight" type="Node2D" unique_id=906817753]
 
@@ -11,35 +175,56 @@
 offset_right = 1920.0
 offset_bottom = 890.0
 
-[node name="playerbossfight" type="Area2D" parent="." unique_id=1493788838 groups=["player"]]
-position = Vector2(419, 475)
+[node name="TextureRect" type="TextureRect" parent="." unique_id=66244553]
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("1_aph7p")
+
+[node name="playerbossfight" type="Area2D" parent="." unique_id=1493788838 node_paths=PackedStringArray("lanes_container") groups=["player"]]
+position = Vector2(306, 504.00003)
 scale = Vector2(3, 3)
 script = ExtResource("2_rs6dx")
+lanes_container = NodePath("../trilhos")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="playerbossfight" unique_id=470102510]
 scale = Vector2(0.7000005, 0.78000027)
 shape = SubResource("CircleShape2D_parux")
 
 [node name="Sprite2D" type="Sprite2D" parent="playerbossfight" unique_id=573624895]
+position = Vector2(0, 1.9073486e-06)
+scale = Vector2(0.092447914, 0.096354224)
+texture = ExtResource("2_0n8ou")
 
-[node name="boss" type="Sprite2D" parent="." unique_id=985709209]
-position = Vector2(1796, 449)
-texture = ExtResource("3_nqpot")
+[node name="boss" type="Node2D" parent="." unique_id=1299743411 node_paths=PackedStringArray("conductor", "lanes_container")]
+position = Vector2(1821, 504)
+script = ExtResource("3_oyb4h")
+conductor = NodePath("../musicaboss")
+lanes_container = NodePath("../trilhos")
+
+[node name="spriteboss" type="AnimatedSprite2D" parent="boss" unique_id=1001448331]
+texture_filter = 1
+position = Vector2(5, -25)
+sprite_frames = SubResource("SpriteFrames_00eoc")
+animation = &"idle"
+flip_h = true
 
 [node name="trilhos" type="Node2D" parent="." unique_id=1206198010]
 position = Vector2(1759, 490)
 
-[node name="Marker2D" type="Marker2D" parent="trilhos" unique_id=625065244]
-position = Vector2(-64, -130)
+[node name="trilho1" type="Marker2D" parent="trilhos" unique_id=625065244]
+position = Vector2(-65, -122)
 
-[node name="Marker2D2" type="Marker2D" parent="trilhos" unique_id=191386716]
-position = Vector2(-64, -70)
+[node name="trilho2" type="Marker2D" parent="trilhos" unique_id=191386716]
+position = Vector2(-65, -54)
 
-[node name="Marker2D3" type="Marker2D" parent="trilhos" unique_id=1484204208]
-position = Vector2(-64, -10)
+[node name="trilho3" type="Marker2D" parent="trilhos" unique_id=1484204208]
+position = Vector2(-65, 14)
 
-[node name="Marker2D4" type="Marker2D" parent="trilhos" unique_id=1140687633]
-position = Vector2(-64, 50)
+[node name="trilho4" type="Marker2D" parent="trilhos" unique_id=1140687633]
+position = Vector2(-65, 82)
 
-[node name="Marker2D5" type="Marker2D" parent="trilhos" unique_id=970095075]
-position = Vector2(-64, 110)
+[node name="trilho5" type="Marker2D" parent="trilhos" unique_id=970095075]
+position = Vector2(-65, 150)
+
+[node name="musicaboss" type="AudioStreamPlayer" parent="." unique_id=589888777]
+script = ExtResource("3_0n8ou")
