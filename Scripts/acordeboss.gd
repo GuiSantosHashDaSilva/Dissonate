@@ -2,28 +2,30 @@ extends Area2D
 
 @onready var sprite: Sprite2D = $Sprite2D
 
-@export var correct_texture: Texture2D
-@export var wrong_texture: Texture2D
+# 1.0 = tamanho original | 1.5 = 50% maior | 2.0 = dobro do tamanho
+@export var sprite_scale: float = 1.5
 
 var speed: float = 480.0
 var lane_index: int = 0
 var is_correct: bool = false
 var boss_ref: Node = null
 
+var chord_texture: Texture2D
+var chord_name: String = ""
+
 func _ready() -> void:
+	add_to_group("boss_projectiles")
 	area_entered.connect(_on_area_entered)
 	
-	# Define o visual do item certo vs errado
-	if is_correct:
-		if correct_texture:
-			sprite.texture = correct_texture
-		else:
-			sprite.modulate = Color.SPRING_GREEN
-	else:
-		if wrong_texture:
-			sprite.texture = wrong_texture
-		else:
-			sprite.modulate = Color.CRIMSON
+	sprite.modulate = Color.WHITE
+	sprite.scale = Vector2.ONE * sprite_scale
+	
+	if chord_texture:
+		sprite.texture = chord_texture
+
+	var label := get_node_or_null("Label") as Label
+	if label:
+		label.text = chord_name
 
 func _physics_process(delta: float) -> void:
 	position.x -= speed * delta

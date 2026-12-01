@@ -5,6 +5,7 @@ var lane_index: int = 0
 var jumpable: bool = true # Se true, o jogador pode pular por cima
 
 func _ready() -> void:
+	add_to_group("boss_projectiles")
 	area_entered.connect(_on_area_entered)
 
 func _physics_process(delta: float) -> void:

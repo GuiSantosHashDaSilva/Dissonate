@@ -1,6 +1,6 @@
 extends Node2D
 
-
+@export var painelSapo : Panel 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
@@ -16,4 +16,5 @@ func _on_limitequeda_body_entered(body: Node2D) -> void:
 
 
 func _on_gatilhobossfight_body_entered(body: Node2D) -> void:
-	pass # Replace with function body.
+	painelSapo.visible = true
+	get_tree().change_scene_to_file("res://Cenas/bossfight.tscn")

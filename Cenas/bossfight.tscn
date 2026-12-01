@@ -1,15 +1,169 @@
 [gd_scene format=3 uid="uid://b7ledfl0rgjx3"]
 
 [ext_resource type="Texture2D" uid="uid://dx7vluwr0d44v" path="res://Assets/UI/bossfight.png" id="1_aph7p"]
-[ext_resource type="Texture2D" uid="uid://bdqbsv7n61sp4" path="res://icon.svg" id="2_0n8ou"]
 [ext_resource type="Script" uid="uid://cawi6v1jt6dox" path="res://Scripts/playerbossfight.gd" id="2_rs6dx"]
 [ext_resource type="Script" uid="uid://ch7gakkthpeki" path="res://Scripts/musicaboss.gd" id="3_0n8ou"]
+[ext_resource type="Texture2D" uid="uid://btu2ca3d7xwlu" path="res://Assets/Chars/maincharspritesheet.png" id="3_7kpaw"]
 [ext_resource type="Script" uid="uid://p3b2mt3vwni0" path="res://Scripts/boss.gd" id="3_oyb4h"]
 [ext_resource type="Texture2D" uid="uid://b27g5gaobfqkd" path="res://Assets/Chars/Boss/gray frogger_spit.png" id="5_7kpaw"]
+[ext_resource type="PackedScene" uid="uid://cg1qfhppsxks7" path="res://Cenas/acordeboss.tscn" id="5_7kxwo"]
+[ext_resource type="Script" uid="uid://q4nptuf6bhg7" path="res://Scripts/onda_limpeza.gd" id="5_bfih5"]
+[ext_resource type="PackedScene" uid="uid://5v8gjrqevt4l" path="res://Cenas/ataque_boss.tscn" id="5_sgrvh"]
 [ext_resource type="Texture2D" uid="uid://wxv2dobg7otc" path="res://Assets/Chars/Boss/gray frogger_hurt.png" id="6_7kxwo"]
 [ext_resource type="Texture2D" uid="uid://p0etcboynxio" path="res://Assets/Chars/Boss/gray frogger_idle.png" id="7_m4t1q"]
+[ext_resource type="Texture2D" uid="uid://b1gawoyupvb30" path="res://Assets/Elementos/Acordes/Dm.png" id="7_o8hsd"]
+[ext_resource type="Texture2D" uid="uid://bsm314kt88slm" path="res://Assets/Elementos/Acordes/Em7.png" id="8_o5pwt"]
+[ext_resource type="Texture2D" uid="uid://lbqqixj5sot2" path="res://Assets/Elementos/Acordes/F.png" id="9_bfih5"]
+[ext_resource type="Texture2D" uid="uid://my5tkvip2obr" path="res://Assets/Elementos/Acordes/Gm.png" id="10_85etw"]
+[ext_resource type="Texture2D" uid="uid://dajsmdneg0t8v" path="res://Assets/Elementos/Acordes/Am.png" id="11_7njte"]
+[ext_resource type="AudioStream" uid="uid://c8f0yokpd3k7r" path="res://Assets/Audio/loop metronomo.wav" id="11_k8c38"]
+[ext_resource type="AudioStream" uid="uid://cuajyml2ch1ky" path="res://Assets/Audio/loop violao bubble.wav" id="12_40p1c"]
+[ext_resource type="Texture2D" uid="uid://b45yor0svy6pf" path="res://Assets/Elementos/Acordes/Bb.png" id="12_h8kd5"]
+[ext_resource type="Texture2D" uid="uid://tjv2s5usf2ih" path="res://Assets/Elementos/Acordes/C.png" id="13_akdll"]
+[ext_resource type="AudioStream" uid="uid://dfvqwmob2di8a" path="res://Assets/Audio/loop violao e baixo.wav" id="13_dsfqx"]
+[ext_resource type="AudioStream" uid="uid://cx602t36122yh" path="res://Assets/Audio/loop violao baixo bateria.wav" id="14_ihux4"]
+[ext_resource type="Script" uid="uid://bepmlmoglmlqa" path="res://Scripts/canvas_layer.gd" id="22_o5pwt"]
+[ext_resource type="Script" uid="uid://dq6jny0xib4g8" path="res://Scripts/placa_vitoria.gd" id="24_85etw"]
+[ext_resource type="Script" uid="uid://cgnmv4aexdbra" path="res://Scripts/painel_gameover.gd" id="25_7njte"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_parux"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rkbnv"]
+atlas = ExtResource("3_7kpaw")
+region = Rect2(0, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r4lpx"]
+atlas = ExtResource("3_7kpaw")
+region = Rect2(32, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cd3kv"]
+atlas = ExtResource("3_7kpaw")
+region = Rect2(64, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f270j"]
+atlas = ExtResource("3_7kpaw")
+region = Rect2(96, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rx73h"]
+atlas = ExtResource("3_7kpaw")
+region = Rect2(128, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_or4wu"]
+atlas = ExtResource("3_7kpaw")
+region = Rect2(160, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_crd6g"]
+atlas = ExtResource("3_7kpaw")
+region = Rect2(192, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4dwfr"]
+atlas = ExtResource("3_7kpaw")
+region = Rect2(224, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kf13q"]
+atlas = ExtResource("3_7kpaw")
+region = Rect2(256, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7k0vt"]
+atlas = ExtResource("3_7kpaw")
+region = Rect2(288, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7kxwo"]
+atlas = ExtResource("3_7kpaw")
+region = Rect2(64, 128, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m4t1q"]
+atlas = ExtResource("3_7kpaw")
+region = Rect2(96, 128, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7jhtv"]
+atlas = ExtResource("3_7kpaw")
+region = Rect2(128, 128, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_08xeg"]
+atlas = ExtResource("3_7kpaw")
+region = Rect2(0, 224, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7jaai"]
+atlas = ExtResource("3_7kpaw")
+region = Rect2(32, 224, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qvt1l"]
+atlas = ExtResource("3_7kpaw")
+region = Rect2(64, 224, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4c348"]
+atlas = ExtResource("3_7kpaw")
+region = Rect2(96, 224, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_parux"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rkbnv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r4lpx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cd3kv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f270j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rx73h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_or4wu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_crd6g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4dwfr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kf13q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7k0vt")
+}],
+"loop": 0,
+"name": &"death",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7kxwo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m4t1q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7jhtv")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_08xeg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7jaai")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qvt1l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4c348")
+}],
+"loop": 2,
+"name": &"jump",
+"speed": 10.0
+}]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_sgrvh"]
 atlas = ExtResource("5_7kpaw")
@@ -169,6 +323,15 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="LabelSettings" id="LabelSettings_7njte"]
+font_size = 45
+
+[sub_resource type="Theme" id="Theme_h8kd5"]
+default_font_size = 32
+
+[sub_resource type="Theme" id="Theme_akdll"]
+default_font_size = 32
+
 [node name="bossfight" type="Node2D" unique_id=906817753]
 
 [node name="Panel" type="Panel" parent="." unique_id=642162785]
@@ -190,16 +353,25 @@ lanes_container = NodePath("../trilhos")
 scale = Vector2(0.7000005, 0.78000027)
 shape = SubResource("CircleShape2D_parux")
 
-[node name="Sprite2D" type="Sprite2D" parent="playerbossfight" unique_id=573624895]
+[node name="Sprite2D" type="AnimatedSprite2D" parent="playerbossfight" unique_id=2145362913]
+texture_filter = 1
 position = Vector2(0, 1.9073486e-06)
-scale = Vector2(0.092447914, 0.096354224)
-texture = ExtResource("2_0n8ou")
+scale = Vector2(0.54578125, 0.5363477)
+sprite_frames = SubResource("SpriteFrames_parux")
+animation = &"death"
+autoplay = "idle"
+frame = 1
+frame_progress = 0.08160449
 
 [node name="boss" type="Node2D" parent="." unique_id=1299743411 node_paths=PackedStringArray("conductor", "lanes_container")]
 position = Vector2(1821, 504)
 script = ExtResource("3_oyb4h")
+cleansing_wave_script = ExtResource("5_bfih5")
 conductor = NodePath("../musicaboss")
 lanes_container = NodePath("../trilhos")
+attack_scene = ExtResource("5_sgrvh")
+item_scene = ExtResource("5_7kxwo")
+chord_textures = Array[Texture2D]([ExtResource("7_o8hsd"), ExtResource("8_o5pwt"), ExtResource("9_bfih5"), ExtResource("10_85etw"), ExtResource("11_7njte"), ExtResource("12_h8kd5"), ExtResource("13_akdll")])
 
 [node name="spriteboss" type="AnimatedSprite2D" parent="boss" unique_id=1001448331]
 texture_filter = 1
@@ -228,3 +400,88 @@ position = Vector2(-65, 150)
 
 [node name="musicaboss" type="AudioStreamPlayer" parent="." unique_id=589888777]
 script = ExtResource("3_0n8ou")
+phase_tracks = Array[AudioStream]([ExtResource("11_k8c38"), ExtResource("12_40p1c"), ExtResource("13_dsfqx"), ExtResource("14_ihux4")])
+
+[node name="campoharmonico" type="Sprite2D" parent="." unique_id=1411962874]
+texture_filter = 1
+position = Vector2(921, 186)
+scale = Vector2(2, 2)
+texture = ExtResource("7_o8hsd")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1674334119 node_paths=PackedStringArray("boss")]
+script = ExtResource("22_o5pwt")
+boss = NodePath("../boss")
+
+[node name="ProgressBar" type="ProgressBar" parent="CanvasLayer" unique_id=283235650]
+anchors_preset = -1
+anchor_left = 0.025
+anchor_top = 0.34800002
+anchor_right = 0.044000003
+anchor_bottom = 0.776
+offset_left = -1.0
+offset_top = 0.27996826
+offset_right = 0.51999664
+offset_bottom = 0.35998535
+fill_mode = 3
+show_percentage = false
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=445386738]
+layer = 10
+
+[node name="placaVitoria" type="Panel" parent="CanvasLayer2" unique_id=78498225 node_paths=PackedStringArray("boss")]
+offset_right = 520.0
+offset_bottom = 277.0
+script = ExtResource("24_85etw")
+boss = NodePath("../../boss")
+main_menu_scene = "uid://cbwyg3mj3hk30"
+
+[node name="Label" type="Label" parent="CanvasLayer2/placaVitoria" unique_id=1217705844]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+metadata/_edit_use_anchors_ = true
+
+[node name="PainelGameOver" type="Panel" parent="CanvasLayer2" unique_id=379936453 node_paths=PackedStringArray("player", "boss", "conductor")]
+offset_left = 466.0
+offset_top = 269.0
+offset_right = 1430.0
+offset_bottom = 698.0
+script = ExtResource("25_7njte")
+player = NodePath("../../playerbossfight")
+boss = NodePath("../../boss")
+conductor = NodePath("../../musicaboss")
+main_menu_scene = "uid://cbwyg3mj3hk30"
+
+[node name="Label" type="Label" parent="CanvasLayer2/PainelGameOver" unique_id=924939472]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 23.0
+grow_horizontal = 2
+label_settings = SubResource("LabelSettings_7njte")
+
+[node name="BtnTentarNovamente" type="Button" parent="CanvasLayer2/PainelGameOver" unique_id=2002406479]
+layout_mode = 0
+offset_left = 214.0
+offset_top = 114.0
+offset_right = 713.0
+offset_bottom = 233.0
+theme = SubResource("Theme_h8kd5")
+text = "Tentar Novamente"
+flat = true
+
+[node name="BtnMenu" type="Button" parent="CanvasLayer2/PainelGameOver" unique_id=852100420]
+layout_mode = 0
+offset_left = 216.0
+offset_top = 253.0
+offset_right = 715.0
+offset_bottom = 352.0
+theme = SubResource("Theme_akdll")
+text = "Menu Principal"
+flat = true

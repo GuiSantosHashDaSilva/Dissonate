@@ -4,16 +4,18 @@ signal beat(beat_index: int)
 
 @export var bpm: float = 125.0
 @export var start_offset: float = 0.0
-# Índice 0: Apenas metrônomo | Índice 1: Faixa 2 | Índice 2: Faixa 3 | Índice 3: Faixa 4
 @export var phase_tracks: Array[AudioStream] = []
 
 var sec_per_beat: float = 0.48
 var last_reported_beat: int = -1
 var loop_offset: float = 0.0
 var prev_raw_pos: float = 0.0
+var stop_at_loop_end: bool = false
 
 func _ready() -> void:
 	sec_per_beat = 60.0 / bpm
+	if stream:
+		set_stream_loop(stream, true)
 	set_phase(0)
 
 func _process(_delta: float) -> void:
@@ -22,8 +24,11 @@ func _process(_delta: float) -> void:
 
 	var raw_pos := get_playback_position()
 	
-	# Detecta quando o áudio reinicia o loop para não perder a contagem de batidas
 	if raw_pos < prev_raw_pos:
+		if stop_at_loop_end:
+			stop()
+			stop_at_loop_end = false
+			return
 		loop_offset += stream.get_length()
 	prev_raw_pos = raw_pos
 
@@ -43,7 +48,9 @@ func set_phase(phase_index: int) -> void:
 	if not next_stream or next_stream == stream:
 		return
 
-	# Calcula o tempo atual exato para a nova faixa entrar no mesmo ponto da batida
+	stop_at_loop_end = false
+	set_stream_loop(next_stream, true)
+
 	var current_total_time := loop_offset + get_playback_position()
 	var stream_len := next_stream.get_length()
 	var synced_pos := fmod(current_total_time, stream_len) if stream_len > 0.0 else 0.0
@@ -52,3 +59,15 @@ func set_phase(phase_index: int) -> void:
 	loop_offset = current_total_time - synced_pos
 	prev_raw_pos = synced_pos
 	play(synced_pos)
+
+func finish_current_loop() -> void:
+	if not playing or not stream:
+		return
+	stop_at_loop_end = true
+	set_stream_loop(stream, false)
+
+func set_stream_loop(target_stream: AudioStream, enable_loop: bool) -> void:
+	if target_stream is AudioStreamOggVorbis or target_stream is AudioStreamMP3:
+		target_stream.loop = enable_loop
+	elif target_stream is AudioStreamWAV:
+		target_stream.loop_mode = AudioStreamWAV.LOOP_FORWARD if enable_loop else AudioStreamWAV.LOOP_DISABLED

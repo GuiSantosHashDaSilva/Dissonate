@@ -16,16 +16,10 @@
 [ext_resource type="Texture2D" uid="uid://btu2ca3d7xwlu" path="res://Assets/Chars/maincharspritesheet.png" id="13_neg8r"]
 
 [sub_resource type="Theme" id="Theme_neg8r"]
-default_font_size = 8
-
-[sub_resource type="Theme" id="Theme_rsmnt"]
-default_font_size = 8
-
-[sub_resource type="Theme" id="Theme_b44f5"]
-default_font_size = 8
+default_font_size = 13
 
 [sub_resource type="Theme" id="Theme_kngni"]
-default_font_size = 8
+default_font_size = 14
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_neg8r"]
 atlas = ExtResource("12_hs67t")
@@ -202,22 +196,6 @@ custom_maximum_size = Vector2(95, 13)
 layout_mode = 2
 theme = SubResource("Theme_neg8r")
 text = "Jogar"
-flat = true
-
-[node name="bconfig" type="Button" parent="background/bg-1/vboxmainmenu" unique_id=202854358]
-texture_filter = 1
-custom_maximum_size = Vector2(95, 13)
-layout_mode = 2
-theme = SubResource("Theme_rsmnt")
-text = "Opções"
-flat = true
-
-[node name="bcreditos" type="Button" parent="background/bg-1/vboxmainmenu" unique_id=663033317]
-texture_filter = 1
-custom_maximum_size = Vector2(95, 13)
-layout_mode = 2
-theme = SubResource("Theme_b44f5")
-text = "Créditos"
 flat = true
 
 [node name="bsair" type="Button" parent="background/bg-1/vboxmainmenu" unique_id=2056562143]
