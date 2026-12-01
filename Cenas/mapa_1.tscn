@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://ycs0wg87stk0" path="res://Assets/UI/mainmenu/cidaderuinaparalax/gWCP_5.png" id="5_cf48j"]
 [ext_resource type="Texture2D" uid="uid://cdai8u0yw17jt" path="res://Assets/Tiles/graySalt.png" id="8_aps5w"]
 [ext_resource type="Texture2D" uid="uid://p0etcboynxio" path="res://Assets/Chars/Boss/gray frogger_idle.png" id="10_62uaw"]
+[ext_resource type="Script" uid="uid://dekpbuegvyglv" path="res://Scripts/gatilhobossfight.gd" id="10_nmous"]
 [ext_resource type="Texture2D" uid="uid://b8rq3vmuu3431" path="res://Assets/Elementos/gcampfire-sheet.png" id="11_cf48j"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_567v3"]
@@ -1560,8 +1561,12 @@ position = Vector2(54, 1270)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="limites/limitequeda" unique_id=733029996]
 shape = SubResource("SegmentShape2D_00eoc")
 
-[node name="gatilhobossfight" type="Area2D" parent="." unique_id=1718541242]
+[node name="gatilhobossfight" type="Area2D" parent="." unique_id=1718541242 node_paths=PackedStringArray("detection_area", "dialogue_box")]
 position = Vector2(5688, 580)
+script = ExtResource("10_nmous")
+bossfight_scene = "uid://b7ledfl0rgjx3"
+detection_area = NodePath(".")
+dialogue_box = NodePath("../dialogoSapo")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="gatilhobossfight" unique_id=1855485715]
 position = Vector2(1, -108)
