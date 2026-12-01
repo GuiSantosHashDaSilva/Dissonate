@@ -13,7 +13,8 @@ config_version=5
 config/name="Dissonate"
 run/main_scene="uid://cbwyg3mj3hk30"
 config/features=PackedStringArray("4.7", "Forward Plus")
-config/icon="res://icon.svg"
+config/icon="uid://b2kxjow5qlq34"
+config/windows_native_icon="res://Assets/UI/Icones/simboloD256x256.ico"
 
 [autoload]
 
